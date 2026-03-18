@@ -1,10 +1,10 @@
 # Vaccination Booking
 
-Vaccination Booking is a Java 17 console application that uses Spring XML bean configuration to schedule vaccine appointments for different family members.
+Vaccination Booking is a Java 17 console application that uses Spring XML bean configuration to schedule vaccine appointments for different family members. In `v2`, the project keeps the `v1` booking flow and moves the user-vaccine wiring to setter-based dependency injection.
 
 ## GitHub Metadata
 
-- Suggested repository description: `Java 17 Spring console app for booking family vaccination appointments using XML-based dependency injection.`
+- Suggested repository description: `Java 17 Spring console app for booking family vaccination appointments using Spring XML setter injection.`
 - Suggested topics: `java`, `java-17`, `spring-framework`, `spring`, `maven`, `xml-configuration`, `dependency-injection`, `junit5`, `oop`, `console-application`, `vaccination-system`, `learning-project`, `portfolio-project`
 
 ## Tech Stack
@@ -22,7 +22,7 @@ The application models a simple vaccination-booking workflow:
 - `Father`, `Mother`, `Self`, and `Spouse` represent the available user types.
 - `TimeAndLocation` stores appointment scheduling details.
 - `VaccinationWorkflow` manages console interaction, input validation, and duplicate-booking checks.
-- `ApplicationContext.xml` wires user-vaccine combinations as Spring beans.
+- `ApplicationContext.xml` wires user-vaccine combinations as Spring beans using setter injection in `v2`.
 
 ## Current Flow
 
@@ -34,6 +34,7 @@ The application models a simple vaccination-booking workflow:
 6. The selected user bean stores the appointment details and marks the booking as completed.
 7. The application prints the booking summary.
 8. If the same user-vaccine combination is chosen again in the same session, the app reports it as already vaccinated.
+9. Spring injects `Vaccine` and `TimeAndLocation` into each user bean through XML property wiring.
 
 ## Flow Diagram
 
@@ -99,3 +100,4 @@ This repository is intended as a learning and portfolio project that shows:
 - console workflow handling
 - appointment modeling with shared dependencies
 - automated tests for wiring and runtime behavior
+- progression from constructor injection in `v1` to setter injection in `v2`

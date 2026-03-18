@@ -29,11 +29,27 @@ class VaccinationUserTest {
     }
 
     private static Stream<Arguments> userCases() {
+        Father father = new Father();
+        father.setTimeAndLocation(new TimeAndLocation());
+        father.setVaccine(new Covid());
+
+        Mother mother = new Mother();
+        mother.setTimeAndLocation(new TimeAndLocation());
+        mother.setVaccine(new Polio());
+
+        Self self = new Self();
+        self.setTimeAndLocation(new TimeAndLocation());
+        self.setVaccine(new Typhoid());
+
+        Spouse spouse = new Spouse();
+        spouse.setTimeAndLocation(new TimeAndLocation());
+        spouse.setVaccine(new Covid());
+
         return Stream.of(
-                Arguments.of(new Father(new TimeAndLocation(), new Covid()), "Covid"),
-                Arguments.of(new Mother(new TimeAndLocation(), new Polio()), "Polio"),
-                Arguments.of(new Self(new TimeAndLocation(), new Typhoid()), "Typhoid"),
-                Arguments.of(new Spouse(new TimeAndLocation(), new Covid()), "Covid")
+                Arguments.of(father, "Covid"),
+                Arguments.of(mother, "Polio"),
+                Arguments.of(self, "Typhoid"),
+                Arguments.of(spouse, "Covid")
         );
     }
 }

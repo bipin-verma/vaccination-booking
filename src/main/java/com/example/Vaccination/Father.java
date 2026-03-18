@@ -20,8 +20,8 @@ import com.example.Vaccination.User;
 **/
 public class Father extends VaccinationUser {
 
-    public Father(TimeAndLocation timeAndLocation, Vaccine vaccine) {
-        super("father", timeAndLocation, vaccine);
+    public Father() {
+        super("father");
     }
 }
 

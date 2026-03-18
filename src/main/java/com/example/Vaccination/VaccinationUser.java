@@ -3,15 +3,23 @@ package com.example.Vaccination;
 abstract class VaccinationUser implements User {
 
     private final String userType;
-    private final Vaccine vaccine;
     private String name;
     private int age;
     private boolean vaccinated;
     private TimeAndLocation timeAndLocation;
+    private Vaccine vaccine;
 
-    protected VaccinationUser(String userType, TimeAndLocation timeAndLocation, Vaccine vaccine) {
+    protected VaccinationUser(String userType) {
         this.userType = userType;
+    }
+
+    @Override
+    public void setTimeAndLocation(TimeAndLocation timeAndLocation) {
         this.timeAndLocation = timeAndLocation;
+    }
+
+    @Override
+    public void setVaccine(Vaccine vaccine) {
         this.vaccine = vaccine;
     }
 

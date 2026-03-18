@@ -2,6 +2,10 @@ package com.example.Vaccination;
 
 public interface User {
 
+    void setTimeAndLocation(TimeAndLocation timeAndLocation);
+
+    void setVaccine(Vaccine vaccine);
+
     /** This method returns Vaccine object which is selected by the user in console. **/
     Vaccine getVaccineDetails();
 
